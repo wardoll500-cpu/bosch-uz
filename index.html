@@ -1105,4 +1105,36 @@ const mq=matchMedia('(min-width:900px)'),O=[];
 const swap=()=>[h.querySelector(':scope>img'),...[...h.querySelectorAll(':scope>.sl')].map(d=>d.querySelector('img'))].forEach((im,i)=>{if(!im)return;const src=im.getAttribute('src');if(src!=W[i])O[i]=src;const want=mq.matches?W[i]:O[i];if(src!=want)im.src=want});
 mq.addEventListener('change',swap);new MutationObserver(swap).observe(h,{childList:true,subtree:true});swap();
 })();
+</script><style id="stripcss">
+.ct{display:none!important}
+#strp{position:relative;max-width:1304px;margin:24px auto 8px;padding:0 12px;font-family:MR,Arial,sans-serif}
+#strp .tr{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 200px)/5.3);overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
+#strp .tr::-webkit-scrollbar{display:none}
+#strp .tr{grid-template-columns:200px}
+#strp button.t{display:flex;flex-direction:column;height:190px;margin:0;padding:18px 18px 12px;border:0;border-radius:0;background:#fff;color:#252525;text-align:left;font:600 16px/1.25 MR,Arial,sans-serif;cursor:pointer;min-width:0}
+#strp .h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:40px}
+#strp .h svg,#strp .nx svg,#strp .pr svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+#strp .t img{width:100%;height:110px;object-fit:contain;margin-top:auto;transition:transform .25s}
+#strp .t:hover{color:#004975}
+#strp .t:hover img{transform:scale(1.07)}
+#strp button.all{background:#ededed;justify-content:flex-end;padding-bottom:18px}
+#strp button.all:hover{background:#e2e2e2}
+#strp .all .h{min-height:0;align-items:center;font-size:20px;font-weight:800}
+#strp .all small{margin-top:6px;font:500 14px MR,Arial,sans-serif;color:#666}
+#strp .nx,#strp .pr{position:absolute;top:73px;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:#252525;color:#fff;display:grid;place-items:center;cursor:pointer}
+#strp .nx{right:4px}#strp .pr{left:4px}
+#strp .pr svg{transform:rotate(180deg)}
+#strp [hidden]{display:none}
+@media(max-width:899px){#strp{margin-top:14px;padding:0 0 0 12px}#strp .tr{grid-auto-columns:150px}#strp .tr{grid-template-columns:150px}#strp button.t{height:160px;padding:14px 12px 10px;font-size:14px}#strp .t img{height:88px}#strp .all .h{font-size:17px}#strp .all small{font-size:12px}#strp .nx,#strp .pr{display:none}}
+</style><script id="stripjs">
+(()=>{const I={"drill": "img/st-drill.webp", "screw": "img/st-screw.webp", "hammer": "img/st-hammer.webp", "grinder": "img/st-grinder.webp", "saw": "img/st-saw.webp", "router": "img/st-router.webp", "heat": "img/st-heat.webp", "clean": "img/st-clean.webp", "acc": "img/st-acc.webp"},K=Object.keys(I),R='<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>';
+const st=document.createElement('div');st.id='strp';document.querySelector('.hero').after(st);
+st.innerHTML=`<div class="tr"></div><button type="button" class="pr" hidden aria-label="prev">${R}</button><button type="button" class="nx" aria-label="next">${R}</button>`;
+const tr=st.querySelector('.tr'),pr=st.querySelector('.pr'),nx=st.querySelector('.nx');
+const arrows=()=>{pr.hidden=tr.scrollLeft<8;nx.hidden=tr.scrollLeft+tr.clientWidth>tr.scrollWidth-8};
+const paint=()=>{const u=L=='uz',i=u?0:1;tr.innerHTML=`<button type="button" class="t all" data-c="all"><span class="h">${u?'Barcha mahsulotlar':'Все товары'}${R}</span><small>${P.length} ${u?'ta Bosch modeli':'моделей Bosch'}</small></button>`+K.filter(c=>CATS[c]).map(c=>`<button type="button" class="t" data-c="${c}"><span class="h">${CATS[c][i]}${R}</span><img src="${I[c]}" alt=""></button>`).join('');arrows()};
+st.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b==nx||b==pr){const w=tr.children[1].offsetWidth*3;tr.scrollBy({left:b==nx?w:-w});return}pick(b.dataset.c);document.getElementById('catalog').scrollIntoView({behavior:'smooth'})};
+tr.addEventListener('scroll',arrows,{passive:true});addEventListener('resize',arrows);
+new MutationObserver(paint).observe(document.querySelector('.hero h1'),{childList:true,subtree:true,characterData:true});paint();
+})();
 </script></body></html>
