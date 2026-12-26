@@ -1087,7 +1087,7 @@ const hc=document.createElement('div');hc.id='hc';card.append(hc);
 const R='<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',Lf='<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>';
 const nav=h.querySelector(':scope>.nav'),idx=()=>Math.max(0,[...nav.children].findIndex(b=>b.classList.contains('on')));
 const mark=()=>hc.querySelectorAll('.d').forEach((d,i)=>d.classList.toggle('on',i==idx()));
-const paint=()=>{const u=L=='uz';card.classList.toggle('ru',!u);hc.innerHTML=`<i></i><p>${u?'O‘zbekistonda Bosch rasmiy importyori':'Официальный импортёр Bosch в Узбекистане'}</p><button type="button" class="go">${u?'Katalogga o‘tish':'Перейти в каталог'}${R}</button><div class="bt">${[0,1,2].map(i=>`<button type="button" class="d" data-s="${i}" aria-label="${i+1}"></button>`).join('')}<button type="button" class="ar" data-n="-1" aria-label="prev">${Lf}</button><button type="button" class="ar" data-n="1" aria-label="next">${R}</button></div>`;mark()};
+const paint=()=>{const u=L=='uz';card.classList.toggle('ru',!u);hc.innerHTML=`<i></i><p>${u?'O‘zbekistonda Bosch rasmiy importyori':'Официальный импортёр Bosch в Узбекистане'}</p><button type="button" class="go">${u?'Katalogga o‘tish':'Перейти в каталог'}${R}</button>`;mark()};
 hc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('go')){pick('all');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return}
 const n=b.dataset.n?(idx()+ +b.dataset.n+3)%3:+b.dataset.s;nav.children[n].click()};
 new MutationObserver(mark).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
