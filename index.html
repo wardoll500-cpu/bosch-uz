@@ -1055,4 +1055,45 @@ addEventListener('resize',()=>paint());
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(paint).observe($('q'),{attributes:true,attributeFilter:['placeholder']});paint();
 })();
+</script><style id="cardcss">
+#hc{display:none}
+@media(min-width:900px){
+.hero{height:clamp(540px,calc(100vh - 190px),600px)!important;min-height:0!important;display:flex!important;align-items:center!important}
+.hero>img,.hero .sl>img{object-fit:cover!important;object-position:right 68%!important}
+.hero>.w{max-width:1304px!important;width:100%!important;margin:0 auto!important;padding:0 12px!important;text-shadow:none!important}
+.hero>.w>.btn{display:none!important}
+#hc{display:block}
+.hero>.w .card{width:460px;background:#fff;color:#252525;padding:36px 40px 30px;font-family:MR,Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.hero>.w .card h1{margin:0!important;font:800 36px/1.14 MR,Arial,sans-serif!important;letter-spacing:-.01em;color:#252525;text-transform:uppercase;text-shadow:none!important;max-width:none!important}
+.hero>.w .card h1 .hb{color:#e20015}
+.hero>.w .card h1 .hp{color:#004975}
+html[lang=ru] .hero>.w .card h1,.hero>.w .card.ru h1{font-size:29px!important}
+#hc i{display:block;width:40px;height:4px;background:#252525;margin:22px 0 20px}
+#hc p{margin:0 0 30px;font-size:16px;line-height:1.6;color:#555}
+#hc .go{display:inline-flex;align-items:center;gap:16px;height:52px;padding:0 24px;border:0;border-radius:0;background:#004975;color:#fff;font:700 15px MR,Arial,sans-serif;cursor:pointer;transition:background .2s}
+#hc .go:hover{background:#252525}
+#hc .go svg,#hc .ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+#hc .bt{display:flex;align-items:center;gap:6px;margin-top:30px;padding-top:20px;border-top:1px solid #e3e3e3}
+#hc .d{width:44px;height:19px;padding:8px 0;border:0;background:#d6d6d6;background-clip:content-box;cursor:pointer}
+#hc .d.on{background-color:#252525}
+#hc .ar{width:44px;height:44px;display:grid;place-items:center;border:0;background:#ededed;color:#252525;cursor:pointer;padding:0;border-radius:0}
+#hc .ar:hover{background:#252525;color:#fff}
+#hc [data-n="-1"]{margin-left:auto}
+}
+</style><script id="cardjs">
+(()=>{const W=["img/e3f141d793fb-w.webp", "img/0535654e3091-w.webp", "img/d72f268bb268-w.webp"],h=document.querySelector('.hero'),box=h.querySelector(':scope>.w'),h1=box.querySelector('h1');
+const card=document.createElement('div');card.className='card';box.prepend(card);card.append(h1);
+const hc=document.createElement('div');hc.id='hc';card.append(hc);
+const R='<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',Lf='<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>';
+const nav=h.querySelector(':scope>.nav'),idx=()=>Math.max(0,[...nav.children].findIndex(b=>b.classList.contains('on')));
+const mark=()=>hc.querySelectorAll('.d').forEach((d,i)=>d.classList.toggle('on',i==idx()));
+const paint=()=>{const u=L=='uz';card.classList.toggle('ru',!u);hc.innerHTML=`<i></i><p>${u?'O‘zbekistonda Bosch rasmiy importyori':'Официальный импортёр Bosch в Узбекистане'}</p><button type="button" class="go">${u?'Katalogga o‘tish':'Перейти в каталог'}${R}</button><div class="bt">${[0,1,2].map(i=>`<button type="button" class="d" data-s="${i}" aria-label="${i+1}"></button>`).join('')}<button type="button" class="ar" data-n="-1" aria-label="prev">${Lf}</button><button type="button" class="ar" data-n="1" aria-label="next">${R}</button></div>`;mark()};
+hc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('go')){pick('all');document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return}
+const n=b.dataset.n?(idx()+ +b.dataset.n+3)%3:+b.dataset.s;nav.children[n].click()};
+new MutationObserver(mark).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(paint).observe(h1,{childList:true,subtree:true,characterData:true});paint();
+const mq=matchMedia('(min-width:900px)'),O=[];
+const swap=()=>[h.querySelector(':scope>img'),...[...h.querySelectorAll(':scope>.sl')].map(d=>d.querySelector('img'))].forEach((im,i)=>{if(!im)return;const src=im.getAttribute('src');if(src!=W[i])O[i]=src;const want=mq.matches?W[i]:O[i];if(src!=want)im.src=want});
+mq.addEventListener('change',swap);new MutationObserver(swap).observe(h,{childList:true,subtree:true});swap();
+})();
 </script></body></html>
